@@ -1,16 +1,157 @@
-### Hi there 👋
+# SQLD 시험 준비 학습 자료
 
-<!--
-**bso-oo/bso-oo** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+SQLD(SQL Developer) 시험을 준비하는 초보자를 위한 체계적인 학습 자료입니다.
 
-Here are some ideas to get you started:
+## 📚 학습 자료 목차
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### 1. [SQL 기초 문법 정리](./01_SQL_기초문법.md)
+- SQL 개요 및 분류 (DDL, DML, DCL, TCL)
+- DDL 문법 (CREATE, ALTER, DROP, TRUNCATE)
+- DML 문법 (INSERT, UPDATE, DELETE, SELECT)
+- WHERE 절 조건문
+- 함수 (문자열, 숫자, 날짜, 변환 함수)
+- 집계 함수
+- JOIN (조인)
+- 서브쿼리
+- 집합 연산자
+- 윈도우 함수
+- DCL 문법
+- 기타 중요 개념 (뷰, 인덱스, 시퀀스)
+- **SQL 실행 순서** (매우 중요!)
+
+### 2. [기초 문제 - DDL, DML, DCL](./02_기초문제_DDL_DML_DCL.md)
+- CREATE TABLE 이해하기
+- ALTER TABLE 문법
+- INSERT 문법
+- UPDATE 문법
+- DELETE vs TRUNCATE
+- GRANT 권한 부여
+- 제약조건 이해하기
+- 데이터 타입 이해하기 (VARCHAR2 vs CHAR)
+- DROP vs DELETE vs TRUNCATE
+- 제약조건 추가하기
+
+**각 문제마다 상세한 해설과 왜 다른 선택지가 틀렸는지 설명 포함**
+
+### 3. [SELECT 문 기초 문제](./03_SELECT_기초문제.md)
+- SELECT 기본 문법
+- WHERE 절 조건문
+- LIKE 패턴 매칭
+- NULL 값 처리
+- ORDER BY 정렬
+- DISTINCT 중복 제거
+- BETWEEN 연산자
+- IN 연산자
+- 논리 연산자 우선순위
+- **SQL 실행 순서** (매우 중요!)
+
+**각 문제마다 상세한 해설과 예시 포함**
+
+### 4. [JOIN 문제](./04_JOIN_문제.md)
+- INNER JOIN 기본
+- LEFT OUTER JOIN
+- 여러 테이블 조인
+- SELF JOIN (자기 조인)
+- CROSS JOIN (교차 조인)
+- FULL OUTER JOIN
+- 조인 조건과 WHERE 절
+- 조인과 집계 함수
+- 조인 조건이 여러 개인 경우
+- 조인과 NULL 처리
+
+**각 문제마다 결과 예시와 상세한 해설 포함**
+
+### 5. [서브쿼리 문제](./05_서브쿼리_문제.md)
+- 스칼라 서브쿼리
+- 단일 행 서브쿼리
+- 다중 행 서브쿼리 - IN
+- 다중 행 서브쿼리 - ANY
+- 상관 서브쿼리
+- EXISTS 서브쿼리
+- 인라인 뷰 (FROM 절 서브쿼리)
+- 서브쿼리와 집계 함수
+- 서브쿼리와 NULL 처리
+- 서브쿼리 실행 순서
+
+**각 문제마다 계산 과정과 상세한 해설 포함**
+
+### 6. [집계함수 및 윈도우함수 문제](./06_집계함수_윈도우함수_문제.md)
+- 집계 함수 기본
+- GROUP BY 기본
+- HAVING 절
+- 집계 함수 종류
+- 윈도우 함수 - ROW_NUMBER
+- 윈도우 함수 - RANK vs DENSE_RANK
+- 윈도우 함수 - 집계 함수
+- 윈도우 함수 - LAG, LEAD
+- 윈도우 함수 - FIRST_VALUE, LAST_VALUE
+- 윈도우 함수 실행 순서
+
+**각 문제마다 결과 예시와 상세한 해설 포함**
+
+## 🎯 학습 방법
+
+1. **기초 문법부터 시작**: `01_SQL_기초문법.md`를 먼저 읽고 전체적인 개념을 파악하세요.
+
+2. **문제 풀면서 이해하기**: 각 문제 파일을 순서대로 풀어보세요.
+   - 문제를 먼저 풀어보고
+   - 정답을 확인한 후
+   - 상세 해설을 꼼꼼히 읽어보세요
+   - 왜 다른 선택지가 틀렸는지도 반드시 이해하세요
+
+3. **반복 학습**: 같은 문제를 여러 번 풀어보면서 개념을 확실히 익히세요.
+
+4. **실습해보기**: 가능하면 실제 데이터베이스에서 SQL을 실행해보면서 결과를 확인하세요.
+
+## 📝 중요 포인트
+
+### SQL 실행 순서 (반드시 암기!)
+```
+FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY
+```
+
+### 집계 함수 사용 규칙
+- `GROUP BY` 없이 집계 함수 사용 시: 전체를 하나의 그룹으로 처리
+- `GROUP BY` 사용 시: SELECT 절의 집계 함수가 아닌 컬럼은 모두 GROUP BY에 포함되어야 함
+- `WHERE` 절에서는 집계 함수 사용 불가
+- `HAVING` 절에서는 집계 함수 사용 가능
+
+### JOIN 종류
+- **INNER JOIN**: 양쪽 테이블에 모두 존재하는 데이터만
+- **LEFT JOIN**: 왼쪽 테이블 전체 + 오른쪽 매칭 데이터
+- **RIGHT JOIN**: 오른쪽 테이블 전체 + 왼쪽 매칭 데이터
+- **FULL JOIN**: 양쪽 테이블 전체
+
+### 서브쿼리 연산자
+- 단일 행: `=`, `<>`, `>`, `<`, `>=`, `<=`
+- 다중 행: `IN`, `NOT IN`, `ANY`, `ALL`, `EXISTS`
+
+### 윈도우 함수
+- 원본 행을 유지하면서 집계 결과를 추가
+- `OVER (PARTITION BY 그룹 ORDER BY 정렬)`
+- 순위 함수: `ROW_NUMBER()`, `RANK()`, `DENSE_RANK()`
+
+## 💡 학습 팁
+
+1. **문법 암기**: 자주 사용하는 문법은 암기하세요.
+2. **실행 순서 이해**: SQL 실행 순서를 이해하면 에러를 예방할 수 있습니다.
+3. **NULL 처리 주의**: NULL 값 처리에 특히 주의하세요.
+4. **문제 패턴 파악**: 비슷한 문제를 여러 번 풀어보면서 패턴을 파악하세요.
+5. **실전 연습**: 실제 시험과 유사한 환경에서 문제를 풀어보세요.
+
+## 📌 시험 정보
+
+- **시험명**: SQLD (SQL Developer)
+- **주관**: 한국데이터산업진흥원
+- **시험 형식**: 객관식 (50문제)
+- **시험 시간**: 90분
+- **합격 기준**: 60점 이상 (100점 만점)
+
+## 🚀 시작하기
+
+1. `01_SQL_기초문법.md` 파일을 열어서 기초 문법을 학습하세요.
+2. `02_기초문제_DDL_DML_DCL.md`부터 순서대로 문제를 풀어보세요.
+3. 각 문제의 해설을 꼼꼼히 읽고 이해하세요.
+4. 모르는 부분은 다시 기초 문법 문서를 참고하세요.
+
+**화이팅! SQLD 합격을 응원합니다! 💪**
